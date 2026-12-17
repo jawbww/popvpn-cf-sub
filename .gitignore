@@ -1,0 +1,6 @@
+.DS_Store
+Thumbs.db
+.env
+.dev.vars
+*.log
+node_modules/
