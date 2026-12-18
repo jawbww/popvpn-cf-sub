@@ -162,7 +162,9 @@ class PopVPNClient {
       headers["Content-Type"] = "application/vnd.popvpn.enc+json";
     }
     const url = BASE + rel + (qs ? "?" + qs : "");
-    const resp = await fetch(url, { method, headers, body: wire });
+    console.log('api', method, rel);
+    const resp = await fetch(url, { method, headers, body: wire, signal: AbortSignal.timeout(20000) });
+    console.log('api done', rel, resp.status);
     let raw = new Uint8Array(await resp.arrayBuffer());
     if (resp.headers.get("x-payload-enc") === "v1" && raw.length) {
       const comp = resp.headers.get("x-payload-comp");
