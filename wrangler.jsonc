@@ -1,0 +1,1 @@
+{"name":"popvpn-sub","main":"worker.js","compatibility_date":"2025-01-01","kv_namespaces":[{"binding":"POPVPN_KV","id":"1f30a255f7434ff380e8bfabe6961594"}],"triggers":{"crons":["0 */6 * * *"]},"observability":{"enabled":true}}
