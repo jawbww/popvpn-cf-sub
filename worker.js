@@ -57,7 +57,7 @@ async function gunzip(bytes) {
 }
 
 // ---------------- API 客户端 ----------------
-export class PopVPNClient {
+class PopVPNClient {
   constructor({ token = null, refreshToken = null, deviceId, nonce = 0,
                 platform = "windows" }) {
     if (!deviceId) throw new Error("deviceId is required (fixed, see README)");
@@ -198,7 +198,7 @@ export class PopVPNClient {
 }
 
 // ---------------- 节点拉取 ----------------
-export async function fetchLocations(client) {
+async function fetchLocations(client) {
   const parts = [];
   let snapshot = "", total = null, idx = 0;
   while (total === null || idx < total) {
@@ -235,7 +235,7 @@ export async function fetchLocations(client) {
   return JSON.parse(dec.decode(unb64(env.payload))).locations;
 }
 
-export async function resolveLocation(client, loc, includeFallbacks = true,
+async function resolveLocation(client, loc, includeFallbacks = true,
                                       namePrefix = "PopVPN") {
   const available = loc.available_protocols || [];
   for (const proto of PROTOCOL_PREFERENCE) {
